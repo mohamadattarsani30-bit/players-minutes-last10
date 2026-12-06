@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دقایق بازی و فیکس بودن بازیکنان (۱۰ بازی اخیر)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body{font-family:Tahoma,system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0}
+    .tn{font-variant-numeric:tabular-nums}
+    .cs{background:rgba(15,23,42,.9);border:1px solid rgba(51,65,85,.7)}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="toast" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-black border border-emerald-400/60 flex items-center justify-center shrink-0 text-emerald-400 font-bold text-xs tn">90'</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-white">دقایق حضور و فیکس بودن بازیکنان (۱۰ بازی اخیر)</h1>
+          <p class="text-[11px] text-slate-400">مرتب‌سازی از بیشترین دقیقه بازی (همه لیگ‌ها + تفکیک هر لیگ)</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+          <span id="dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="st">در حال بارگذاری...</span>
+        </span>
+        <button id="b-ref" type="button" class="bg-emerald-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg">بروزرسانی</button>
+        <button id="b-mod" type="button" class="bg-slate-800 text-slate-200 border border-slate-700 text-xs px-3 py-1.5 rounded-lg">تنظیم مخزن</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 py-3">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
+      <div class="cs rounded-xl p-2.5"><div class="text-[11px] text-slate-400">بازیکنان نمایش‌داده‌شده</div><div id="k-n" class="text-xl font-bold text-emerald-400 tn">0</div></div>
+      <div class="cs rounded-xl p-2.5"><div class="text-[11px] text-slate-400">بیشترین دقیقه در زمین</div><div id="k-top" class="text-xs font-bold text-amber-300 mt-1 truncate">---</div></div>
+      <div class="cs rounded-xl p-2.5"><div class="text-[11px] text-slate-400">فیکس کامل (۱۰ از ۱۰)</div><div id="k-fx" class="text-xl font-bold text-sky-400 tn">0</div></div>
+      <div class="cs rounded-xl p-2.5"><div class="text-[11px] text-slate-400">آخرین تاریخ ثبت‌شده</div><div id="k-d" class="text-sm font-bold text-slate-200 mt-0.5 tn" dir="ltr">---</div></div>
+    </section>
+
+    <section class="cs rounded-xl p-3 mb-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
+      <div class="lg:col-span-3">
+        <label class="block text-[11px] text-slate-400 mb-1">فیلتر لیگ (همه یا جداگانه)</label>
+        <select id="f-lg" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs"><option value="ALL">همه لیگ‌ها</option></select>
+      </div>
+      <div class="lg:col-span-2">
+        <label class="block text-[11px] text-slate-400 mb-1">پست بازیکن</label>
+        <select id="f-pos" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+          <option value="ALL">همه پست‌ها</option>
+          <option value="DF">مدافع (DF)</option>
+          <option value="MF">هافبک (MF)</option>
+          <option value="FW">مهاجم (FW)</option>
+          <option value="GK">دروازه‌بان (GK)</option>
+        </select>
+      </div>
+      <div class="lg:col-span-2">
+        <label class="block text-[11px] text-slate-400 mb-1">وضعیت فیکس بودن</label>
+        <select id="f-st" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+          <option value="0">همه بازیکنان</option>
+          <option value="100">فیکس ثابت (۱۰۰٪)</option>
+          <option value="80">فیکس بالا (۸۰٪+)</option>
+          <option value="60">فیکس متوسط (۶۰٪+)</option>
+        </select>
+      </div>
+      <div class="lg:col-span-3">
+        <label class="block text-[11px] text-slate-400 mb-1">مرتب‌سازی</label>
+        <select id="f-so" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+          <option value="min_d">بیشترین دقیقه حضور در زمین (بالا به پایین)</option>
+          <option value="avg_d">بیشترین میانگین دقیقه در هر بازی</option>
+          <option value="st_d">بیشترین تعداد بازی فیکس (ترکیب اصلی)</option>
+          <option value="f90_d">بیشترین تعداد ۹۰ دقیقه کامل</option>
+          <option value="min_a">کمترین دقیقه حضور در زمین</option>
+          <option value="dt">جدیدترین بازی</option>
+        </select>
+      </div>
+      <div class="lg:col-span-2">
+        <label class="block text-[11px] text-slate-400 mb-1">جستجوی بازیکن / تیم</label>
+        <input id="f-q" type="text" placeholder="Salah, Arsenal..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+      <div class="lg:col-span-7 cs rounded-xl overflow-hidden">
+        <div class="px-3 py-2 border-b border-slate-800 flex justify-between text-xs text-slate-400">
+          <span>برای دیدن دقایق دقیق ۱۰ بازی روی بازیکن بزنید</span>
+          <span id="cnt" class="tn">0 بازیکن</span>
+        </div>
+        <div class="overflow-x-auto max-h-[65vh]">
+          <table class="w-full text-right text-xs">
+            <thead class="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-2">#</th><th class="p-2">بازیکن و تیم</th><th class="p-2 text-center">مجموع دقیقه</th>
+                <th class="p-2 text-center">فیکس / ۹۰د</th><th class="p-2 text-center">روند ۱۰ بازی</th><th class="p-2 text-left">آخرین بازی</th>
+              </tr>
+            </thead>
+            <tbody id="tb" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 cs rounded-xl p-3 lg:sticky lg:top-16">
+        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-800">
+          <div>
+            <div class="text-[11px] text-emerald-400">جزئیات دقایق ۱۰ بازی اخیر</div>
+            <h2 id="in-n" class="text-sm font-bold text-white mt-0.5">بازیکنی انتخاب نشده</h2>
+            <div id="in-m" class="text-[11px] text-slate-400">---</div>
+          </div>
+          <span id="in-pos" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 shrink-0">---</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 my-2.5 text-center">
+          <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800"><div class="text-[10px] text-slate-400">مجموع دقیقه</div><div id="in-tm" class="text-base font-bold text-emerald-400 tn">0</div><div id="in-av" class="text-[10px] text-slate-500 tn">0/بازی</div></div>
+          <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800"><div class="text-[10px] text-slate-400">بازی فیکس</div><div id="in-st" class="text-base font-bold text-amber-300 tn">0</div><div id="in-sp" class="text-[10px] text-slate-500 tn">0%</div></div>
+          <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800"><div class="text-[10px] text-slate-400">۹۰د کامل</div><div id="in-90" class="text-base font-bold text-sky-400 tn">0</div></div>
+          <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800"><div class="text-[10px] text-slate-400">تعداد بازی</div><div id="in-mc" class="text-base font-bold text-slate-200 tn">0</div></div>
+        </div>
+        <div class="text-[11px] text-slate-400 mb-2 flex justify-between"><span>بازه تاریخ:</span><span id="in-dt" class="text-emerald-400 tn" dir="ltr">---</span></div>
+        <div class="overflow-x-auto rounded-lg border border-slate-800">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-900 text-slate-400 border-b border-slate-800">
+              <tr><th class="p-1.5">تاریخ</th><th class="p-1.5">حریف و نتیجه</th><th class="p-1.5 text-center">وضعیت</th><th class="p-1.5 text-center">دقیقه</th></tr>
+            </thead>
+            <tbody id="in-tb" class="divide-y divide-slate-800/70 bg-slate-950/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="mod" class="fixed inset-0 z-40 bg-slate-950/80 hidden items-center justify-center p-4">
+    <div class="cs rounded-2xl max-w-md w-full p-4 space-y-3 text-xs">
+      <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+        <b class="text-sm text-white">تنظیم مخزن گیت‌هاب</b>
+        <button id="b-cls" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">بستن</button>
+      </div>
+      <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-2">
+        <input id="in-repo" type="text" dir="ltr" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-left">
+        <button id="b-save" type="button" class="w-full bg-emerald-400 text-slate-950 font-semibold py-1.5 rounded-lg">ذخیره و دریافت</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const S = { ps:[], lgs:[], lg:'ALL', pos:'ALL', minSt:0, so:'min_d', q:'', sel:null, repo:'mohamadattarsani30-bit/players-minutes-last10' };
+    try { const sv = localStorage.getItem('pm10_repo'); if (sv) S.repo = sv; } catch(e) {}
+
+    function toast(m) {
+      const d = document.createElement('div');
+      d.className = 'px-3 py-2 rounded-xl border text-xs shadow-lg bg-rose-950 border-rose-500 text-rose-200';
+      d.textContent = m; $('toast').appendChild(d); setTimeout(() => d.remove(), 3500);
+    }
+    function st(mode, txt) {
+      $('st').textContent = txt;
+      $('dot').className = 'w-2 h-2 rounded-full ' + (mode==='ok'?'bg-emerald-400':mode==='load'?'bg-amber-400 animate-pulse':'bg-rose-400');
+    }
+    function mapPos(p) {
+      p = (p||'').toUpperCase();
+      if (p.indexOf('G')===0) return 'GK';
+      if (p.indexOf('D')===0 || p==='CB' || p==='LB' || p==='RB' || p==='WB') return 'DF';
+      if (p.indexOf('F')===0 || p==='ST' || p==='CF' || p==='LW' || p==='RW') return 'FW';
+      return 'MF';
+    }
+
+    async function loadData() {
+      st('load', 'در حال دریافت دقایق بازیکنان...');
+      const ts = Date.now(), sl = S.repo.replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');
+      const urls = [
+        './data/players_minutes_last10.json?t=' + ts,
+        'https://raw.githubusercontent.com/' + sl + '/main/data/players_minutes_last10.json?t=' + ts,
+        'https://cdn.jsdelivr.net/gh/' + sl + '@main/data/players_minutes_last10.json?t=' + ts
+      ];
+      for (let i = 0; i < urls.length; i++) {
+        try {
+          const r = await fetch(urls[i], { cache: 'no-store' });
+          if (!r.ok) continue;
+          const j = await r.json();
+          if (Array.isArray(j.players) && j.players.length > 0) {
+            S.ps = j.players; S.lgs = Array.isArray(j.leagues) ? j.leagues : [];
+            S.sel = S.ps[0].id;
+            st('ok', 'متصل (' + S.ps.length + ' بازیکن)');
+            popLg(); render(); return;
+          }
+        } catch(e) {}
+      }
+      st('err', 'در انتظار اجرای اکشن'); render();
+      toast('داده خالی است؛ اکشن Update Players Minutes Last-10 را اجرا کن.');
+    }
+
+    function popLg() {
+      const sel = $('f-lg'), cur = S.lg;
+      sel.innerHTML = '<option value="ALL">همه لیگ‌ها (' + S.ps.length + ' بازیکن)</option>' + S.lgs.map(l => '<option value="'+l.code+'">'+l.name+' ('+l.playerCount+')</option>').join('');
+      sel.value = Array.from(sel.options).some(o => o.value === cur) ? cur : 'ALL';
+      S.lg = sel.value;
+    }
+
+    function getList() {
+      const q = S.q.trim().toLowerCase();
+      const arr = S.ps.filter(p => {
+        if (S.lg !== 'ALL' && p.leagueCode !== S.lg) return false;
+        if (S.pos !== 'ALL' && mapPos(p.pos) !== S.pos) return false;
+        if (S.minSt > 0 && p.startPct < S.minSt) return false;
+        if (q && (p.name + ' ' + p.team + ' ' + p.leagueName).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      arr.sort((a,b) => {
+        if (S.so==='min_a') return a.totalMinutes10 - b.totalMinutes10 || a.starts10 - b.starts10;
+        if (S.so==='avg_d') return b.avgMinutes - a.avgMinutes || b.totalMinutes10 - a.totalMinutes10;
+        if (S.so==='st_d') return b.starts10 - a.starts10 || b.totalMinutes10 - a.totalMinutes10;
+        if (S.so==='f90_d') return b.full90Count - a.full90Count || b.totalMinutes10 - a.totalMinutes10;
+        if (S.so==='dt') return (b.latestDate||'').localeCompare(a.latestDate||'');
+        return b.totalMinutes10 - a.totalMinutes10 || b.starts10 - a.starts10;
+      });
+      return arr;
+    }
+
+    function render() {
+      const list = getList();
+      $('k-n').textContent = list.length; $('cnt').textContent = list.length + ' بازیکن';
+      if (list.length) {
+        const top = list.slice().sort((a,b)=>b.totalMinutes10-a.totalMinutes10)[0];
+        $('k-top').textContent = top.name + ' (' + top.totalMinutes10 + "')";
+        $('k-fx').textContent = list.filter(p=>p.matchesCount>=10 && p.starts10>=10).length;
+        $('k-d').textContent = list.reduce((m,p)=>p.latestDate>m?p.latestDate:m,'') || '---';
+      } else { $('k-top').textContent = $('k-d').textContent = '---'; $('k-fx').textContent = '0'; }
+
+      if (!list.length) {
+        $('tb').innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">بازیکنی با این فیلتر یافت نشد.</td></tr>';
+        renderIns(null); return;
+      }
+      if (!list.some(p => p.id === S.sel)) S.sel = list[0].id;
+      $('tb').innerHTML = list.map((p, i) => {
+        const pills = (p.last10||[]).map(m => {
+          const cls = m.min>=88 ? 'bg-emerald-500/25 text-emerald-300 border-emerald-500/50' : m.starter ? 'bg-amber-400/20 text-amber-300 border-amber-400/50' : 'bg-slate-800 text-slate-400 border-slate-700';
+          return '<span class="inline-flex items-center justify-center px-1 h-5 rounded border text-[10px] font-bold tn '+cls+'">'+m.min+'</span>';
+        }).join('');
+        return '<tr data-id="'+p.id+'" class="pr cursor-pointer hover:bg-slate-800/60 '+(p.id===S.sel?'bg-emerald-500/10':'')+'">' +
+          '<td class="p-2 text-slate-400 tn">'+(i+1)+'</td>' +
+          '<td class="p-2"><div class="font-bold text-white">'+p.name+'</div><div class="text-[10px] text-slate-400">'+p.team+' • '+p.leagueName+'</div></td>' +
+          '<td class="p-2 text-center"><span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold tn">'+p.totalMinutes10+"'" +'</span><div class="text-[10px] text-slate-400 tn">'+p.avgMinutes+"'/بازی</div></td>" +
+          '<td class="p-2 text-center tn"><span class="text-amber-300 font-bold">'+p.starts10+'/'+p.matchesCount+'</span><div class="text-[10px] text-sky-400">۹۰د: '+p.full90Count+'</div></td>' +
+          '<td class="p-2"><div class="flex flex-wrap justify-center gap-0.5 max-w-[155px] mx-auto" dir="ltr">'+pills+'</div></td>' +
+          '<td class="p-2 text-left text-slate-300 tn whitespace-nowrap" dir="ltr">'+p.latestDate+'</td></tr>';
+      }).join('');
+      $('tb').querySelectorAll('.pr').forEach(tr => tr.onclick = () => { S.sel = tr.dataset.id; render(); });
+      renderIns(list.find(p => p.id === S.sel) || list[0]);
+    }
+
+    function renderIns(p) {
+      if (!p) { $('in-n').textContent='بازیکنی انتخاب نشده'; $('in-tb').innerHTML=''; return; }
+      $('in-n').textContent = p.name;
+      $('in-m').textContent = p.team + ' — ' + p.leagueName;
+      $('in-pos').textContent = p.pos || 'MF';
+      $('in-tm').textContent = p.totalMinutes10 + "'"; $('in-av').textContent = p.avgMinutes + "'/بازی";
+      $('in-st').textContent = p.starts10 + '/' + p.matchesCount; $('in-sp').textContent = p.startPct + '%';
+      $('in-90').textContent = p.full90Count; $('in-mc').textContent = p.matchesCount;
+      $('in-dt').textContent = p.oldestDate + ' → ' + p.latestDate;
+      $('in-tb').innerHTML = (p.last10||[]).map(m =>
+        '<tr><td class="p-1.5 text-emerald-300 tn whitespace-nowrap" dir="ltr">'+m.date+'</td>' +
+        '<td class="p-1.5"><div class="text-white">مقابل '+m.opponent+'</div><div class="text-[10px] text-slate-500">'+m.leagueCode+' | '+m.score+'</div></td>' +
+        '<td class="p-1.5 text-center font-bold '+(m.starter?'text-amber-300':'text-slate-400')+'">'+(m.starter?'فیکس':'تعویضی')+'</td>' +
+        '<td class="p-1.5 text-center font-bold text-emerald-400 tn" dir="ltr">'+m.min+"'</td></tr>"
+      ).join('');
+    }
+
+    $('f-lg').onchange = e => { S.lg = e.target.value; render(); };
+    $('f-pos').onchange = e => { S.pos = e.target.value; render(); };
+    $('f-st').onchange = e => { S.minSt = parseInt(e.target.value,10)||0; render(); };
+    $('f-so').onchange = e => { S.so = e.target.value; render(); };
+    $('f-q').oninput = e => { S.q = e.target.value; render(); };
+    $('b-ref').onclick = loadData;
+    $('b-mod').onclick = () => { $('in-repo').value = S.repo; $('mod').classList.remove('hidden'); $('mod').classList.add('flex'); };
+    $('b-cls').onclick = () => { $('mod').classList.add('hidden'); $('mod').classList.remove('flex'); };
+    $('b-save').onclick = () => {
+      const v = $('in-repo').value.trim(); if (!v || v.indexOf('/')===-1) return toast('فرمت صحیح: user/repo');
+      S.repo = v; try { localStorage.setItem('pm10_repo', v); } catch(e) {}
+      $('mod').classList.add('hidden'); $('mod').classList.remove('flex'); loadData();
+    };
+    loadData();
+  </script>
+</body>
+</html>
