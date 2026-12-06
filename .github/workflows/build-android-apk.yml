@@ -1,0 +1,47 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - "data/players_minutes_last10.json"
+      - "README.md"
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - name: Prepare web assets
+        run: |
+          mkdir -p www/data
+          cp index.html www/index.html
+          cp data/players_minutes_last10.json www/data/players_minutes_last10.json
+      - name: Install Capacitor
+        run: npm install
+      - name: Build Android APK
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: players-minutes-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
