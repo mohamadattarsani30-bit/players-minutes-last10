@@ -1,0 +1,8 @@
+{
+  "appId": "com.mohamadattar.minutes10",
+  "appName": "دقایق و فیکس بودن بازیکنان",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
