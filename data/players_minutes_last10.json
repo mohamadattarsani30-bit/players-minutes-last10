@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:33:19Z",
+  "updatedAt": "2026-12-18T00:33:56Z",
   "source": "ESPN Public Soccer API",
   "windowSize": 10,
   "playerCount": 720,
@@ -37950,104 +37950,6 @@
       ]
     },
     {
-      "id": "349078",
-      "name": "Lewis Miley",
-      "team": "Newcastle United",
-      "pos": "RB",
-      "leagueCode": "eng.1",
-      "leagueName": "لیگ برتر انگلیس",
-      "matchesCount": 10,
-      "totalMinutes10": 798,
-      "avgMinutes": 79.8,
-      "starts10": 9,
-      "startPct": 90,
-      "full90Count": 7,
-      "latestDate": "2026-12-12",
-      "oldestDate": "2026-09-14",
-      "last10": [
-        {
-          "date": "2026-12-12",
-          "leagueCode": "eng.1",
-          "opponent": "Ipswich",
-          "score": "0-3",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-12-06",
-          "leagueCode": "eng.1",
-          "opponent": "Newcastle",
-          "score": "0-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-12-02",
-          "leagueCode": "eng.1",
-          "opponent": "Newcastle",
-          "score": "2-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-29",
-          "leagueCode": "eng.1",
-          "opponent": "Brighton",
-          "score": "0-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-21",
-          "leagueCode": "eng.1",
-          "opponent": "Newcastle",
-          "score": "2-2",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-07",
-          "leagueCode": "eng.1",
-          "opponent": "Fulham",
-          "score": "1-1",
-          "min": 29,
-          "starter": false
-        },
-        {
-          "date": "2026-10-17",
-          "leagueCode": "eng.1",
-          "opponent": "Newcastle",
-          "score": "0-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-10-12",
-          "leagueCode": "eng.1",
-          "opponent": "Coventry",
-          "score": "4-1",
-          "min": 59,
-          "starter": true
-        },
-        {
-          "date": "2026-09-19",
-          "leagueCode": "eng.1",
-          "opponent": "Newcastle",
-          "score": "2-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-14",
-          "leagueCode": "eng.1",
-          "opponent": "Leeds",
-          "score": "4-1",
-          "min": 80,
-          "starter": true
-        }
-      ]
-    },
-    {
       "id": "274887",
       "name": "Jonathan Burkardt",
       "team": "Eintracht Frankfurt",
@@ -50008,6 +49910,104 @@
       ]
     },
     {
+      "id": "253173",
+      "name": "Ao Tanaka",
+      "team": "Leeds United",
+      "pos": "CM-L",
+      "leagueCode": "eng.1",
+      "leagueName": "لیگ برتر انگلیس",
+      "matchesCount": 10,
+      "totalMinutes10": 740,
+      "avgMinutes": 74.0,
+      "starts10": 10,
+      "startPct": 100,
+      "full90Count": 1,
+      "latestDate": "2026-12-12",
+      "oldestDate": "2026-10-10",
+      "last10": [
+        {
+          "date": "2026-12-12",
+          "leagueCode": "eng.1",
+          "opponent": "Liverpool",
+          "score": "0-0",
+          "min": 80,
+          "starter": true
+        },
+        {
+          "date": "2026-12-05",
+          "leagueCode": "eng.1",
+          "opponent": "Leeds",
+          "score": "2-1",
+          "min": 76,
+          "starter": true
+        },
+        {
+          "date": "2026-12-02",
+          "leagueCode": "eng.1",
+          "opponent": "Man City",
+          "score": "2-0",
+          "min": 45,
+          "starter": true
+        },
+        {
+          "date": "2026-11-28",
+          "leagueCode": "eng.1",
+          "opponent": "Leeds",
+          "score": "3-0",
+          "min": 70,
+          "starter": true
+        },
+        {
+          "date": "2026-11-21",
+          "leagueCode": "eng.1",
+          "opponent": "Chelsea",
+          "score": "1-4",
+          "min": 86,
+          "starter": true
+        },
+        {
+          "date": "2026-11-07",
+          "leagueCode": "eng.1",
+          "opponent": "Leeds",
+          "score": "1-0",
+          "min": 77,
+          "starter": true
+        },
+        {
+          "date": "2026-10-31",
+          "leagueCode": "eng.1",
+          "opponent": "Bournemouth",
+          "score": "2-0",
+          "min": 65,
+          "starter": true
+        },
+        {
+          "date": "2026-10-25",
+          "leagueCode": "eng.1",
+          "opponent": "Sunderland",
+          "score": "0-0",
+          "min": 89,
+          "starter": true
+        },
+        {
+          "date": "2026-10-18",
+          "leagueCode": "eng.1",
+          "opponent": "Leeds",
+          "score": "1-1",
+          "min": 81,
+          "starter": true
+        },
+        {
+          "date": "2026-10-10",
+          "leagueCode": "eng.1",
+          "opponent": "Arsenal",
+          "score": "2-1",
+          "min": 71,
+          "starter": true
+        }
+      ]
+    },
+    {
       "id": "340678",
       "name": "Diego Moreira",
       "team": "AC Milan",
@@ -52532,96 +52532,6 @@
       ]
     },
     {
-      "id": "210392",
-      "name": "Rolando Mandragora",
-      "team": "Torino",
-      "pos": "AM",
-      "leagueCode": "ita.1",
-      "leagueName": "سری آ ایتالیا",
-      "matchesCount": 9,
-      "totalMinutes10": 727,
-      "avgMinutes": 80.8,
-      "starts10": 9,
-      "startPct": 100,
-      "full90Count": 5,
-      "latestDate": "2026-12-13",
-      "oldestDate": "2026-09-14",
-      "last10": [
-        {
-          "date": "2026-12-13",
-          "leagueCode": "ita.1",
-          "opponent": "Inter Milan",
-          "score": "3-3",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-12-06",
-          "leagueCode": "ita.1",
-          "opponent": "Genoa",
-          "score": "2-2",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-28",
-          "leagueCode": "ita.1",
-          "opponent": "Lazio",
-          "score": "1-2",
-          "min": 80,
-          "starter": true
-        },
-        {
-          "date": "2026-11-21",
-          "leagueCode": "ita.1",
-          "opponent": "Napoli",
-          "score": "1-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-10-23",
-          "leagueCode": "ita.1",
-          "opponent": "Monza",
-          "score": "3-2",
-          "min": 51,
-          "starter": true
-        },
-        {
-          "date": "2026-10-19",
-          "leagueCode": "ita.1",
-          "opponent": "Parma",
-          "score": "0-3",
-          "min": 63,
-          "starter": true
-        },
-        {
-          "date": "2026-10-12",
-          "leagueCode": "ita.1",
-          "opponent": "Udinese",
-          "score": "2-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-19",
-          "leagueCode": "ita.1",
-          "opponent": "Bologna",
-          "score": "1-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-14",
-          "leagueCode": "ita.1",
-          "opponent": "AS Roma",
-          "score": "0-2",
-          "min": 83,
-          "starter": true
-        }
-      ]
-    },
-    {
       "id": "361258",
       "name": "Afonso Moreira",
       "team": "Bayer Leverkusen",
@@ -54152,88 +54062,6 @@
           "leagueCode": "esp.1",
           "opponent": "Athletic",
           "score": "0-0",
-          "min": 90,
-          "starter": true
-        }
-      ]
-    },
-    {
-      "id": "238798",
-      "name": "Mile Svilar",
-      "team": "AS Roma",
-      "pos": "G",
-      "leagueCode": "ita.1",
-      "leagueName": "سری آ ایتالیا",
-      "matchesCount": 8,
-      "totalMinutes10": 720,
-      "avgMinutes": 90.0,
-      "starts10": 8,
-      "startPct": 100,
-      "full90Count": 8,
-      "latestDate": "2026-12-13",
-      "oldestDate": "2026-09-14",
-      "last10": [
-        {
-          "date": "2026-12-13",
-          "leagueCode": "ita.1",
-          "opponent": "Lazio",
-          "score": "2-1",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-12-08",
-          "leagueCode": "uefa.champions",
-          "opponent": "Sporting",
-          "score": "0-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-12-04",
-          "leagueCode": "ita.1",
-          "opponent": "Bologna",
-          "score": "1-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-29",
-          "leagueCode": "ita.1",
-          "opponent": "Monza",
-          "score": "4-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-25",
-          "leagueCode": "uefa.champions",
-          "opponent": "PSG",
-          "score": "2-2",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-21",
-          "leagueCode": "ita.1",
-          "opponent": "Parma",
-          "score": "1-5",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-19",
-          "leagueCode": "ita.1",
-          "opponent": "Inter Milan",
-          "score": "2-2",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-14",
-          "leagueCode": "ita.1",
-          "opponent": "Torino",
-          "score": "0-2",
           "min": 90,
           "starter": true
         }
@@ -55844,96 +55672,6 @@
       ]
     },
     {
-      "id": "150081",
-      "name": "Christian Kabasele",
-      "team": "Udinese",
-      "pos": "CD",
-      "leagueCode": "ita.1",
-      "leagueName": "سری آ ایتالیا",
-      "matchesCount": 9,
-      "totalMinutes10": 714,
-      "avgMinutes": 79.3,
-      "starts10": 8,
-      "startPct": 89,
-      "full90Count": 6,
-      "latestDate": "2026-12-06",
-      "oldestDate": "2026-09-14",
-      "last10": [
-        {
-          "date": "2026-12-06",
-          "leagueCode": "ita.1",
-          "opponent": "Juventus",
-          "score": "4-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-29",
-          "leagueCode": "ita.1",
-          "opponent": "Fiorentina",
-          "score": "1-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-22",
-          "leagueCode": "ita.1",
-          "opponent": "Bologna",
-          "score": "1-1",
-          "min": 87,
-          "starter": true
-        },
-        {
-          "date": "2026-11-06",
-          "leagueCode": "ita.1",
-          "opponent": "Venezia",
-          "score": "2-1",
-          "min": 16,
-          "starter": false
-        },
-        {
-          "date": "2026-10-31",
-          "leagueCode": "ita.1",
-          "opponent": "AS Roma",
-          "score": "2-5",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-10-28",
-          "leagueCode": "ita.1",
-          "opponent": "Parma",
-          "score": "0-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-10-25",
-          "leagueCode": "ita.1",
-          "opponent": "Milan",
-          "score": "0-2",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-19",
-          "leagueCode": "ita.1",
-          "opponent": "Cagliari",
-          "score": "0-1",
-          "min": 71,
-          "starter": true
-        },
-        {
-          "date": "2026-09-14",
-          "leagueCode": "ita.1",
-          "opponent": "Inter Milan",
-          "score": "5-3",
-          "min": 90,
-          "starter": true
-        }
-      ]
-    },
-    {
       "id": "343114",
       "name": "Tochukwu Nnadi",
       "team": "Marseille",
@@ -56588,6 +56326,96 @@
       ]
     },
     {
+      "id": "204669",
+      "name": "Mattia Zaccagni",
+      "team": "Lazio",
+      "pos": "LF",
+      "leagueCode": "ita.1",
+      "leagueName": "سری آ ایتالیا",
+      "matchesCount": 9,
+      "totalMinutes10": 709,
+      "avgMinutes": 78.8,
+      "starts10": 9,
+      "startPct": 100,
+      "full90Count": 2,
+      "latestDate": "2026-12-13",
+      "oldestDate": "2026-09-19",
+      "last10": [
+        {
+          "date": "2026-12-13",
+          "leagueCode": "ita.1",
+          "opponent": "AS Roma",
+          "score": "2-1",
+          "min": 78,
+          "starter": true
+        },
+        {
+          "date": "2026-12-06",
+          "leagueCode": "ita.1",
+          "opponent": "Atalanta",
+          "score": "2-2",
+          "min": 76,
+          "starter": true
+        },
+        {
+          "date": "2026-11-28",
+          "leagueCode": "ita.1",
+          "opponent": "Torino",
+          "score": "1-2",
+          "min": 70,
+          "starter": true
+        },
+        {
+          "date": "2026-11-01",
+          "leagueCode": "ita.1",
+          "opponent": "Cagliari",
+          "score": "2-1",
+          "min": 55,
+          "starter": true
+        },
+        {
+          "date": "2026-10-27",
+          "leagueCode": "ita.1",
+          "opponent": "Sassuolo",
+          "score": "2-6",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-10-24",
+          "leagueCode": "ita.1",
+          "opponent": "Parma",
+          "score": "2-1",
+          "min": 77,
+          "starter": true
+        },
+        {
+          "date": "2026-10-18",
+          "leagueCode": "ita.1",
+          "opponent": "Juventus",
+          "score": "0-3",
+          "min": 86,
+          "starter": true
+        },
+        {
+          "date": "2026-10-11",
+          "leagueCode": "ita.1",
+          "opponent": "Monza",
+          "score": "3-1",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-09-19",
+          "leagueCode": "ita.1",
+          "opponent": "Venezia",
+          "score": "0-2",
+          "min": 87,
+          "starter": true
+        }
+      ]
+    },
+    {
       "id": "381626",
       "name": "Arsène Kouassi",
       "team": "Lorient",
@@ -57049,6 +56877,202 @@
           "opponent": "Levante",
           "score": "0-2",
           "min": 76,
+          "starter": true
+        }
+      ]
+    },
+    {
+      "id": "194748",
+      "name": "Federico Dimarco",
+      "team": "Internazionale",
+      "pos": "LM",
+      "leagueCode": "ita.1",
+      "leagueName": "سری آ ایتالیا",
+      "matchesCount": 10,
+      "totalMinutes10": 708,
+      "avgMinutes": 70.8,
+      "starts10": 8,
+      "startPct": 80,
+      "full90Count": 4,
+      "latestDate": "2026-12-13",
+      "oldestDate": "2026-10-28",
+      "last10": [
+        {
+          "date": "2026-12-13",
+          "leagueCode": "ita.1",
+          "opponent": "Inter Milan",
+          "score": "3-3",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-12-09",
+          "leagueCode": "uefa.champions",
+          "opponent": "Dortmund",
+          "score": "2-1",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-12-05",
+          "leagueCode": "ita.1",
+          "opponent": "Frosinone",
+          "score": "4-4",
+          "min": 56,
+          "starter": true
+        },
+        {
+          "date": "2026-11-28",
+          "leagueCode": "ita.1",
+          "opponent": "Inter Milan",
+          "score": "4-0",
+          "min": 83,
+          "starter": true
+        },
+        {
+          "date": "2026-11-25",
+          "leagueCode": "uefa.champions",
+          "opponent": "Inter Milan",
+          "score": "2-0",
+          "min": 49,
+          "starter": false
+        },
+        {
+          "date": "2026-11-22",
+          "leagueCode": "ita.1",
+          "opponent": "Atalanta",
+          "score": "4-4",
+          "min": 64,
+          "starter": true
+        },
+        {
+          "date": "2026-11-08",
+          "leagueCode": "ita.1",
+          "opponent": "Inter Milan",
+          "score": "2-0",
+          "min": 87,
+          "starter": true
+        },
+        {
+          "date": "2026-11-03",
+          "leagueCode": "uefa.champions",
+          "opponent": "Feyenoord",
+          "score": "0-3",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-10-31",
+          "leagueCode": "ita.1",
+          "opponent": "Milan",
+          "score": "3-1",
+          "min": 9,
+          "starter": false
+        },
+        {
+          "date": "2026-10-28",
+          "leagueCode": "ita.1",
+          "opponent": "Venezia",
+          "score": "0-2",
+          "min": 90,
+          "starter": true
+        }
+      ]
+    },
+    {
+      "id": "300001",
+      "name": "Ilario Monterisi",
+      "team": "Frosinone",
+      "pos": "CD-R",
+      "leagueCode": "ita.1",
+      "leagueName": "سری آ ایتالیا",
+      "matchesCount": 10,
+      "totalMinutes10": 707,
+      "avgMinutes": 70.7,
+      "starts10": 9,
+      "startPct": 90,
+      "full90Count": 5,
+      "latestDate": "2026-12-11",
+      "oldestDate": "2026-09-20",
+      "last10": [
+        {
+          "date": "2026-12-11",
+          "leagueCode": "ita.1",
+          "opponent": "Udinese",
+          "score": "2-3",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-12-05",
+          "leagueCode": "ita.1",
+          "opponent": "Inter Milan",
+          "score": "4-4",
+          "min": 69,
+          "starter": true
+        },
+        {
+          "date": "2026-11-28",
+          "leagueCode": "ita.1",
+          "opponent": "Parma",
+          "score": "3-0",
+          "min": 45,
+          "starter": true
+        },
+        {
+          "date": "2026-11-22",
+          "leagueCode": "ita.1",
+          "opponent": "Milan",
+          "score": "5-1",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-11-07",
+          "leagueCode": "ita.1",
+          "opponent": "Cagliari",
+          "score": "1-0",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-11-01",
+          "leagueCode": "ita.1",
+          "opponent": "Torino",
+          "score": "2-0",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-10-29",
+          "leagueCode": "ita.1",
+          "opponent": "Lecce",
+          "score": "5-1",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-10-25",
+          "leagueCode": "ita.1",
+          "opponent": "Atalanta",
+          "score": "4-4",
+          "min": 15,
+          "starter": false
+        },
+        {
+          "date": "2026-10-16",
+          "leagueCode": "ita.1",
+          "opponent": "Sassuolo",
+          "score": "4-2",
+          "min": 74,
+          "starter": true
+        },
+        {
+          "date": "2026-09-20",
+          "leagueCode": "ita.1",
+          "opponent": "Como",
+          "score": "2-0",
+          "min": 54,
           "starter": true
         }
       ]
@@ -62000,64 +62024,6 @@
       ]
     },
     {
-      "id": "108662",
-      "name": "Robert Sánchez",
-      "team": "Como",
-      "pos": "G",
-      "leagueCode": "uefa.champions",
-      "leagueName": "لیگ قهرمانان اروپا",
-      "matchesCount": 5,
-      "totalMinutes10": 450,
-      "avgMinutes": 90.0,
-      "starts10": 5,
-      "startPct": 100,
-      "full90Count": 5,
-      "latestDate": "2026-11-24",
-      "oldestDate": "2026-09-14",
-      "last10": [
-        {
-          "date": "2026-11-24",
-          "leagueCode": "uefa.champions",
-          "opponent": "AEK Athens",
-          "score": "1-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-08",
-          "leagueCode": "ita.1",
-          "opponent": "Inter Milan",
-          "score": "2-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-10-27",
-          "leagueCode": "ita.1",
-          "opponent": "Torino",
-          "score": "1-3",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-10-14",
-          "leagueCode": "uefa.champions",
-          "opponent": "Feyenoord",
-          "score": "3-2",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-14",
-          "leagueCode": "ita.1",
-          "opponent": "Parma",
-          "score": "2-1",
-          "min": 90,
-          "starter": true
-        }
-      ]
-    },
-    {
       "id": "260751",
       "name": "Svetozar Markovic",
       "team": "Slovan Bratislava",
@@ -66348,88 +66314,6 @@
       ]
     },
     {
-      "id": "359912",
-      "name": "Facundo Bernal",
-      "team": "Real Betis",
-      "pos": "RM",
-      "leagueCode": "uefa.champions",
-      "leagueName": "لیگ قهرمانان اروپا",
-      "matchesCount": 8,
-      "totalMinutes10": 394,
-      "avgMinutes": 49.2,
-      "starts10": 5,
-      "startPct": 62,
-      "full90Count": 2,
-      "latestDate": "2026-12-09",
-      "oldestDate": "2026-09-14",
-      "last10": [
-        {
-          "date": "2026-12-09",
-          "leagueCode": "uefa.champions",
-          "opponent": "Betis",
-          "score": "0-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-11-24",
-          "leagueCode": "uefa.champions",
-          "opponent": "S Bratislava",
-          "score": "0-2",
-          "min": 45,
-          "starter": true
-        },
-        {
-          "date": "2026-11-04",
-          "leagueCode": "uefa.champions",
-          "opponent": "Dortmund",
-          "score": "2-1",
-          "min": 78,
-          "starter": true
-        },
-        {
-          "date": "2026-10-17",
-          "leagueCode": "esp.1",
-          "opponent": "Betis",
-          "score": "2-5",
-          "min": 54,
-          "starter": true
-        },
-        {
-          "date": "2026-10-14",
-          "leagueCode": "uefa.champions",
-          "opponent": "Betis",
-          "score": "3-2",
-          "min": 3,
-          "starter": false
-        },
-        {
-          "date": "2026-09-20",
-          "leagueCode": "esp.1",
-          "opponent": "Deportivo",
-          "score": "1-1",
-          "min": 28,
-          "starter": false
-        },
-        {
-          "date": "2026-09-17",
-          "leagueCode": "esp.1",
-          "opponent": "Betis",
-          "score": "1-0",
-          "min": 90,
-          "starter": true
-        },
-        {
-          "date": "2026-09-14",
-          "leagueCode": "esp.1",
-          "opponent": "Villarreal",
-          "score": "1-2",
-          "min": 6,
-          "starter": false
-        }
-      ]
-    },
-    {
       "id": "202717",
       "name": "Dani Ceballos",
       "team": "Real Betis",
@@ -66697,6 +66581,122 @@
           "opponent": "Liverpool",
           "score": "3-6",
           "min": 45,
+          "starter": true
+        }
+      ]
+    },
+    {
+      "id": "322538",
+      "name": "Baris Alper Yilmaz",
+      "team": "Galatasaray",
+      "pos": "F",
+      "leagueCode": "uefa.champions",
+      "leagueName": "لیگ قهرمانان اروپا",
+      "matchesCount": 5,
+      "totalMinutes10": 390,
+      "avgMinutes": 78.0,
+      "starts10": 5,
+      "startPct": 100,
+      "full90Count": 2,
+      "latestDate": "2026-12-08",
+      "oldestDate": "2026-10-13",
+      "last10": [
+        {
+          "date": "2026-12-08",
+          "leagueCode": "uefa.champions",
+          "opponent": "AEK Athens",
+          "score": "3-3",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-11-24",
+          "leagueCode": "uefa.champions",
+          "opponent": "Aston Villa",
+          "score": "1-0",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-11-03",
+          "leagueCode": "uefa.champions",
+          "opponent": "Stuttgart",
+          "score": "2-0",
+          "min": 68,
+          "starter": true
+        },
+        {
+          "date": "2026-10-21",
+          "leagueCode": "uefa.champions",
+          "opponent": "Lille",
+          "score": "2-4",
+          "min": 75,
+          "starter": true
+        },
+        {
+          "date": "2026-10-13",
+          "leagueCode": "uefa.champions",
+          "opponent": "Barcelona",
+          "score": "1-4",
+          "min": 67,
+          "starter": true
+        }
+      ]
+    },
+    {
+      "id": "260346",
+      "name": "César Blackman",
+      "team": "Slovan Bratislava",
+      "pos": "SUB",
+      "leagueCode": "uefa.champions",
+      "leagueName": "لیگ قهرمانان اروپا",
+      "matchesCount": 5,
+      "totalMinutes10": 390,
+      "avgMinutes": 78.0,
+      "starts10": 4,
+      "startPct": 80,
+      "full90Count": 4,
+      "latestDate": "2026-12-09",
+      "oldestDate": "2026-10-14",
+      "last10": [
+        {
+          "date": "2026-12-09",
+          "leagueCode": "uefa.champions",
+          "opponent": "S Bratislava",
+          "score": "0-3",
+          "min": 30,
+          "starter": false
+        },
+        {
+          "date": "2026-11-24",
+          "leagueCode": "uefa.champions",
+          "opponent": "S Bratislava",
+          "score": "0-2",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-11-03",
+          "leagueCode": "uefa.champions",
+          "opponent": "LASK Linz",
+          "score": "4-0",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-10-20",
+          "leagueCode": "uefa.champions",
+          "opponent": "AS Roma",
+          "score": "4-0",
+          "min": 90,
+          "starter": true
+        },
+        {
+          "date": "2026-10-14",
+          "leagueCode": "uefa.champions",
+          "opponent": "S Bratislava",
+          "score": "0-3",
+          "min": 90,
           "starter": true
         }
       ]
