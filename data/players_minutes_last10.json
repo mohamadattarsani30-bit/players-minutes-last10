@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:32:03Z",
+  "updatedAt": "2026-12-23T12:40:27Z",
   "source": "ESPN Public Soccer API",
   "windowSize": 10,
   "playerCount": 720,
@@ -24637,7 +24637,7 @@
     },
     {
       "id": "16340",
-      "name": "Javier Guerra",
+      "name": "Javi Guerra",
       "team": "Valencia",
       "pos": "CM-L",
       "leagueCode": "esp.1",
